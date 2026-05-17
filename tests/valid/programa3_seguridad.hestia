@@ -1,0 +1,56 @@
+// programa3_seguridad.hestia
+// Caso de uso: sistema de seguridad y respuesta nocturna.
+// Ejercita: identificadores con tildes, todos los operadores, anidamiento de bloques,
+// llamadas con argumentos múltiples y comentarios de bloque.
+
+// Dispositivos de seguridad
+dispositivo sensor_puerta    tipo: sensor  ubicacion: "Entrada"
+dispositivo sensor_movimiento tipo: sensor  ubicacion: "Sala"
+dispositivo cámara_principal tipo: media   ubicacion: "Entrada"
+dispositivo luz_exterior     tipo: luz     ubicacion: "Jardín"
+dispositivo alarma_sonora    tipo: alarma  ubicacion: "Pasillo"
+
+// Constantes del sistema
+var hora_armado = 23:30;
+var hora_desarmado = 06:00;
+var nivel_alerta = 0;
+
+/* Regla de armado automático nocturno:
+   activa todos los sensores de seguridad cuando llega la hora */
+regla armado_nocturno {
+    cuando hora >= hora_armado
+    si estado == verdadero entonces
+        sensor_puerta.activar()
+        sensor_movimiento.activar()
+        cámara_principal.grabar()
+    fin
+}
+
+// Regla de respuesta a intrusión
+regla detectar_intruso {
+    cuando hora >= hora_armado || hora <= hora_desarmado
+    si estado != falso entonces
+        nivel_alerta = nivel_alerta + 1;
+        si nivel_alerta >= 3 entonces
+            alarma_sonora.activar()
+            luz_exterior.encender()
+            cámara_principal.grabar()
+        sino
+            cámara_principal.grabar()
+        fin
+    fin
+}
+
+// Modos manuales
+modo todo_apagado {
+    luz_exterior.apagar()
+    alarma_sonora.desactivar()
+    sensor_movimiento.desactivar()
+}
+
+modo modo_paranoia {
+    sensor_puerta.activar()
+    sensor_movimiento.activar()
+    cámara_principal.grabar()
+    luz_exterior.encender()
+}

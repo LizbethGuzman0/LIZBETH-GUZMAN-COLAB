@@ -1,0 +1,50 @@
+// Programa de prueba: automatización de hogar completa
+// Cubre todas las categorías de tokens del lenguaje Hestia
+
+// Declaración de dispositivos
+dispositivo luz_sala    tipo: luz     ubicacion: "Sala principal"
+dispositivo termostato  tipo: clima   ubicacion: "Pasillo central"
+dispositivo tv          tipo: media   ubicacion: "Sala principal"
+dispositivo sensor_puerta tipo: sensor ubicacion: "Entrada"
+
+// Variables de configuración
+var temp_minima = 18.5;
+var temp_maxima = 24.0;
+var hora_inicio = 07:00;
+var hora_fin    = 22:30;
+
+// Regla automática: ajuste nocturno
+regla modo_noche {
+    cuando hora >= 22:00
+    si temperatura > 20 entonces
+        termostato.ajustar(18)
+        luz_sala.atenuar(20)
+    sino
+        termostato.ajustar(16)
+    fin
+}
+
+/* Regla con expresión matemática:
+   calcula un nivel de brillo proporcional */
+regla ajuste_brillo {
+    cuando hora >= 07:00 && hora <= 12:00
+    var nivel = (temperatura * 2) + 10;
+    si nivel > 100 entonces
+        nivel = 100;
+    fin
+    luz_sala.atenuar(nivel)
+}
+
+// Modo manual
+modo cine {
+    tv.encender()
+    luz_sala.atenuar(10)
+    termostato.ajustar(22)
+}
+
+// Modo apagado general
+modo apagado {
+    luz_sala.apagar()
+    tv.apagar()
+    termostato.ajustar(temp_minima)
+}

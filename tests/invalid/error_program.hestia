@@ -1,0 +1,24 @@
+// Programa con errores léxicos a propósito
+// Demuestra que el lexer detecta línea y columna exactas
+
+dispositivo luz_sala tipo: luz ubicacion: "Sala"
+
+// Error 1: símbolo $ desconocido en valor de variable
+var $precio = 150.0;
+
+// Error 2: identificador que comienza con dígito
+var 2doDispositivo = "invalido";
+
+// Error 3: símbolo # no pertenece al lenguaje
+var nivel = temperatura # 2;
+
+// Error 4: símbolo @ desconocido
+var @config = verdadero;
+
+// Los tokens válidos en el resto siguen siendo reconocidos
+regla prueba {
+    cuando hora >= 08:00
+    si temperatura > 20 entonces
+        luz_sala.apagar()
+    fin
+}
