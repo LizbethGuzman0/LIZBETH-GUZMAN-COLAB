@@ -1,0 +1,25 @@
+// bucles_control_clima.hestia
+// Ejercita: mientrasStmt (ajuste gradual hacia una meta, condición
+// sobre un sensor en vivo) y paraStmt (recorrido de una colección
+// conocida de dispositivos) — los dos bucles, con propósitos
+// deliberadamente distintos.
+
+dispositivo ventilador_1 tipo: clima ubicacion: "Sala"
+dispositivo ventilador_2 tipo: clima ubicacion: "Recámara"
+
+var ventiladores = [ventilador_1, ventilador_2];
+
+funcion enfriar_gradual() {
+    var ajuste = 0;
+    mientras temperatura > 24 {
+        ajuste = ajuste + 1;
+        ventilador_1.ajustar_velocidad(ajuste)
+    }
+}
+
+regla activar_ventiladores {
+    cuando temperatura > 28
+    para v en ventiladores {
+        v.encender()
+    }
+}

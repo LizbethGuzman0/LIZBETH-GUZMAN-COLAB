@@ -1,0 +1,37 @@
+// prueba_parser_nuevo.hestia
+// Primer programa para probar HestiaParser.g4 una vez compilado.
+// Ejercita TODAS las construcciones nuevas en un solo archivo:
+// funcion, retornar, mientras, para, listas, unarios, sensores como expresión.
+
+dispositivo luz_sala   tipo: luz     ubicacion: "Sala"
+dispositivo termostato tipo: clima   ubicacion: "Pasillo"
+
+var temp_confort = 22.0;
+var luces_casa = [luz_sala, termostato];
+
+funcion calcular_ajuste(base, factor) {
+    var resultado = base * factor;
+    si resultado > 100 entonces
+        retornar 100;
+    fin
+    retornar resultado;
+}
+
+funcion apagar_todo() {
+    para d en luces_casa {
+        d.apagar()
+    }
+}
+
+regla modo_noche {
+    cuando hora >= 22:00 && estado == falso
+    var ajuste = calcular_ajuste(temperatura, 1.5);
+    mientras ajuste > temp_confort {
+        ajuste = ajuste - 1;
+    }
+    si !estado entonces
+        apagar_todo()
+    sino
+        termostato.ajustar(ajuste)
+    fin
+}

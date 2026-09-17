@@ -1,0 +1,16 @@
+// error_coma_faltante_argumentos.hestia
+// Error deliberado: falta la coma entre los dos argumentos de la
+// llamada a función. Ejercita la regla 'argumentos', distinta de
+// la que se rompe con el 'fin' faltante (ese era sobre bloques;
+// este es sobre separadores dentro de una lista de argumentos).
+
+dispositivo sensor_humedad tipo: sensor ubicacion: "Jardín"
+
+funcion nivel_riego(humedad_actual, humedad_objetivo) {
+    retornar humedad_objetivo - humedad_actual;
+}
+
+regla riego_automatico {
+    cuando hora >= 06:00
+    var minutos = nivel_riego(30 55);
+}

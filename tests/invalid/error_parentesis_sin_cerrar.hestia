@@ -1,0 +1,14 @@
+// error_parentesis_sin_cerrar.hestia
+// Error deliberado: falta el paréntesis que cierra la condición
+// agrupada. Ejercita la alternativa 'parentesis' de expresion,
+// distinta de las otras dos (esta es sobre agrupación, no sobre
+// bloques ni sobre separadores).
+
+dispositivo cargador_ev tipo: energia ubicacion: "Garage"
+
+regla pausar_carga_cara {
+    cuando temperatura > 20
+    si (temperatura - 2 < 18 entonces
+        cargador_ev.pausar()
+    fin
+}

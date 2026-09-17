@@ -1,0 +1,22 @@
+// funcion_riego_inteligente.hestia
+// Ejercita: funcionDecl con parámetros, retornar condicional (camino
+// de salida anticipada), retornar con valor, llamadaFuncion usada
+// como parte de una expresión (var minutos = nivel_riego(...)).
+
+dispositivo sensor_humedad tipo: sensor ubicacion: "Jardín"
+
+funcion nivel_riego(humedad_actual, humedad_objetivo) {
+    var diferencia = humedad_objetivo - humedad_actual;
+    si diferencia <= 0 entonces
+        retornar 0;
+    fin
+    retornar diferencia;
+}
+
+regla riego_automatico {
+    cuando hora >= 06:00 && hora <= 08:00
+    var minutos = nivel_riego(30, 55);
+    si minutos > 0 entonces
+        sensor_humedad.activar()
+    fin
+}

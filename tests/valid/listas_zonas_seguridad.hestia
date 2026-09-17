@@ -1,0 +1,17 @@
+// listas_zonas_seguridad.hestia
+// Ejercita: listaExpr (literal con varios elementos), var a nivel
+// de programa asignando una lista, paraStmt recorriéndola, y el
+// operador lógico || (todavía no probado en ningún archivo anterior).
+
+dispositivo camara_entrada tipo: media ubicacion: "Entrada"
+dispositivo camara_jardin  tipo: media ubicacion: "Jardín"
+dispositivo camara_garage  tipo: media ubicacion: "Garage"
+
+var camaras_casa = [camara_entrada, camara_jardin, camara_garage];
+
+regla grabacion_nocturna {
+    cuando hora >= 22:00 || hora <= 06:00
+    para c en camaras_casa {
+        c.grabar()
+    }
+}

@@ -7,11 +7,15 @@ UBICACION   : 'ubicacion' ;
 REGLA       : 'regla' ;
 MODO        : 'modo' ;
 
+FUNCION     : 'funcion' ;
+RETORNAR    : 'retornar' ;
+
 SI          : 'si' ;
 ENTONCES    : 'entonces' ;
 SINO        : 'sino' ;
 FIN         : 'fin' ;
 CUANDO      : 'cuando' ;
+
 MIENTRAS    : 'mientras' ;
 PARA        : 'para' ;
 EN          : 'en' ;
@@ -46,6 +50,7 @@ NEGACION    : '!' ;
 SUMA        : '+' ;
 RESTA       : '-' ;
 MULT        : '*' ;
+
 DIV         : '/' ;
 MODULO      : '%' ;
 

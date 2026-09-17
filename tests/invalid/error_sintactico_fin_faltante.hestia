@@ -1,0 +1,15 @@
+// error_sintactico_fin_faltante.hestia
+// Error deliberado: falta el 'fin' que cierra el si/entonces/sino
+// dentro de la función. Es el error más predecible en Hestia porque
+// mezclamos bloques con llave (funcion/regla/modo/mientras) con
+// bloques con palabra clave (si...fin).
+
+dispositivo alarma_sonora tipo: alarma ubicacion: "Pasillo"
+
+funcion revisar_seguridad(nivel) {
+    si nivel >= 2 entonces
+        alarma_sonora.activar()
+    sino
+        alarma_sonora.desactivar()
+
+}
