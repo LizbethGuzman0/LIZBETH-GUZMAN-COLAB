@@ -1,0 +1,73 @@
+// traduccion_casos_borde.hestia
+// Ejercita lo delicado de la traducción a Java: nombres que ocultan a otros,
+// palabras reservadas de Java, parámetros sin tipo, retornos en ambas ramas,
+// concatenación con valores sin tipo, igualdad de cadenas/horas y conversiones.
+dispositivo luz tipo: luz ubicacion: "Sala \"principal\""
+dispositivo ventilador tipo: clima
+
+var class = 10;
+var total = 0;
+var saludo = "hola";
+var limite_hora = 22:30;
+
+funcion etiqueta(nombre, valor) {
+    var new = "Dispositivo " + nombre;
+    si valor > 100 entonces
+        retornar new + " (alto)";
+    sino
+        retornar new + " (normal)";
+    fin
+}
+
+funcion sin_retorno(x) {
+    var y = -x;
+    total = y % 7;
+}
+
+funcion contar(n) {
+    var i = 0;
+    mientras i < n {
+        var paso = 1;
+        i = i + paso;
+        total = total + 1;
+    }
+    retornar total;
+}
+
+modo prueba {
+    var total = 5;
+    si total == 5 entonces
+        var total = 6;
+        luz.atenuar(total, "suave")
+    fin
+    var texto = etiqueta("luz", 150);
+    si texto == "x" entonces
+        luz.apagar()
+    sino
+        luz.encender()
+    fin
+    var n = contar(3);
+    ventilador.ajustar_velocidad(n * 2 + class)
+    si saludo == "hola" && limite_hora >= 22:00 entonces
+        luz.encender()
+    fin
+    var flotante = 3.0;
+    flotante = 2.5 * 2;
+    var lista = [luz, ventilador];
+    para d en lista {
+        d.apagar()
+    }
+}
+
+regla de_noche {
+    cuando hora >= limite_hora && temperatura != 0
+    sin_retorno(10)
+    luz.encender()
+}
+
+// Código después de un 'retornar' en el mismo bloque: es inalcanzable y la
+// traducción lo omite (Java lo rechazaría como error de compilación).
+funcion con_codigo_inalcanzable(x) {
+    retornar x;
+    total = 0;
+}

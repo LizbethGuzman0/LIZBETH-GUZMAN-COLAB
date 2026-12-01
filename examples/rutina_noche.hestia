@@ -1,0 +1,36 @@
+// rutina_noche.hestia
+// Reglas automáticas y modos manuales de una casa por la noche:
+// condiciones con la hora y la temperatura, listas y el ciclo 'para'.
+
+dispositivo luz_sala     tipo: luz    ubicacion: "Sala"
+dispositivo luz_pasillo  tipo: luz    ubicacion: "Pasillo"
+dispositivo camara_patio tipo: media  ubicacion: "Patio"
+dispositivo termostato   tipo: clima  ubicacion: "Recámara"
+dispositivo alarma_casa  tipo: alarma ubicacion: "Entrada"
+
+var luces = [luz_sala, luz_pasillo];
+
+regla apagar_luces {
+    cuando hora >= 23:00
+    para l en luces {
+        l.apagar()
+    }
+}
+
+regla vigilancia {
+    cuando hora >= 22:00 || hora <= 06:00
+    camara_patio.grabar()
+    alarma_casa.activar()
+}
+
+regla recamara_fresca {
+    cuando temperatura > 24.0 && hora >= 21:00
+    termostato.ajustar(22)
+}
+
+modo dormir {
+    luz_sala.apagar()
+    luz_pasillo.atenuar(10)
+    termostato.ajustar(21)
+    alarma_casa.activar()
+}

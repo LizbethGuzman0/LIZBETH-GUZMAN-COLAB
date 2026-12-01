@@ -1,0 +1,10 @@
+// error_sintactico_punto_coma_faltante.hestia
+// Error deliberado: falta el ';' que termina la declaración 'var'.
+// En Hestia, var, asignación y retornar terminan con ';'.
+
+dispositivo luz_sala tipo: luz ubicacion: "Sala"
+
+modo ahorro {
+    var intensidad = 30
+    luz_sala.atenuar(intensidad)
+}

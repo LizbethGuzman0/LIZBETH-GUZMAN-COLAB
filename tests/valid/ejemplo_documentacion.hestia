@@ -1,0 +1,25 @@
+// ejemplo_documentacion.hestia
+// Programa compacto que recorre las tres fases del compilador. Se usa como
+// ejemplo en la documentación: dispositivos, variable global, función con
+// parámetro sin tipo, regla con llamada a función, y un modo manual.
+dispositivo luz_sala   tipo: luz   ubicacion: "Sala"
+dispositivo ventilador tipo: clima ubicacion: "Recámara"
+
+var limite = 28;
+
+funcion enfriar(grados) {
+    si grados > limite entonces
+        retornar grados - limite;
+    sino
+        retornar 0;
+    fin
+}
+
+regla clima_calido {
+    cuando temperatura > 25.5
+    ventilador.ajustar_velocidad(enfriar(30))
+}
+
+modo cine {
+    luz_sala.atenuar(20)
+}

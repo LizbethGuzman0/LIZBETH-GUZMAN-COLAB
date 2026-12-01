@@ -1,32 +1,16 @@
-// ============================================================
-// HestiaParser.g4 — Analizador sintáctico de Hestia
-// Universidad Autónoma de Tamaulipas — Facultad de Ingeniería Tampico
-// Equipo IntelliHouse — Programación de Sistemas de Base 1 (2026-1)
-//
-// Reutiliza el catálogo de tokens de HestiaLexer.g4 mediante tokenVocab.
-// Requiere que HestiaLexer.g4 ya tenga agregados FUNCION y RETORNAR
-// (ver PARCHE_HestiaLexer.txt).
-// ============================================================
-
 parser grammar HestiaParser;
 
 options { tokenVocab = HestiaLexer; }
 
-
-// ============================================================
 // AXIOMA (S) — punto de entrada de todo el análisis
-// ============================================================
 
 programa
     : declaracion* EOF
     ;
 
-
-// ============================================================
 // DECLARACIONES DE NIVEL SUPERIOR
 // Solo aquí puede aparecer: dispositivos, variables globales,
 // reglas, modos y funciones. Nada "se ejecuta" a este nivel.
-// ============================================================
 
 declaracion
     : dispositivoDecl
@@ -56,14 +40,11 @@ parametros
     : IDENTIFIER (',' IDENTIFIER)*
     ;
 
-
-// ============================================================
 // SENTENCIAS — lo que puede aparecer DENTRO de un bloque
 // { ... } de regla, modo o funcion. Es la regla más importante:
 // permite anidamiento real (si dentro de mientras dentro de
 // funcion, etc.) porque se referencia a sí misma indirectamente
 // a través de siStmt/mientrasStmt/paraStmt.
-// ============================================================
 
 sentencia
     : varDecl
@@ -98,7 +79,7 @@ mientrasStmt
     : MIENTRAS expresion '{' sentencia* '}'
     ;
 
-// "para X en Y { ... }" — sin la palabra CADA (ver nota de diseño).
+// "para X en Y { ... }" — sin la palabra CADA.
 paraStmt
     : PARA IDENTIFIER EN expresion '{' sentencia* '}'
     ;
@@ -116,13 +97,9 @@ expresionStmt
     : expresion
     ;
 
-
-// ============================================================
-// EXPRESIONES — con precedencia real (ver documento
-// "Precedencia_Operadores_Hestia" para el porqué de cada orden).
+// EXPRESIONES — con precedencia real.
 // ANTLR resuelve la recursión izquierda automáticamente; el ORDEN
 // de las alternativas define qué ata más fuerte.
-// ============================================================
 
 expresion
     // --- Agrupación y unarios: máxima precedencia ---

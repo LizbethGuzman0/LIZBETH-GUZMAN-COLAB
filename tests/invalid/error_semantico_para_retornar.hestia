@@ -1,0 +1,7 @@
+var n = 5;
+modo prueba {
+    para i en n {
+        n = 1;
+    }
+    retornar 3;
+}

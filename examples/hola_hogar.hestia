@@ -1,0 +1,10 @@
+// hola_hogar.hestia
+// El programa Hestia más pequeño: un dispositivo y un modo manual.
+// Es el "Hola, mundo" del lenguaje.
+
+dispositivo luz_sala tipo: luz ubicacion: "Sala"
+
+modo saludo {
+    luz_sala.encender()
+    luz_sala.atenuar(60)
+}

@@ -1,0 +1,9 @@
+dispositivo luz_sala tipo: luz
+dispositivo cam tipo: media
+dispositivo raro tipo: lavadora
+modo prueba {
+    luz_sala.encender()
+    luz_sala.grabar()
+    cam.grabar()
+    cam.atenuar()
+}

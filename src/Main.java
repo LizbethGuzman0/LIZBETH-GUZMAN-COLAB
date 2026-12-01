@@ -3,6 +3,7 @@ import org.antlr.v4.gui.Trees;
 import java.io.*;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
+import java.nio.file.Path;
 import java.nio.file.Paths;
 import java.util.*;
 
@@ -31,7 +32,7 @@ public class Main {
             HestiaLexer.VERDADERO,   HestiaLexer.FALSO,
             HestiaLexer.NULO,        HestiaLexer.HORA,
             HestiaLexer.TEMPERATURA, HestiaLexer.ESTADO,
-            HestiaLexer.FUNCION,     HestiaLexer.RETORNAR   // <-- faltaban, ver nota en el chat
+            HestiaLexer.FUNCION,     HestiaLexer.RETORNAR   // <-- faltaban
     );
 
     private static final Set<Integer> OPERATORS = Set.of(
@@ -63,7 +64,9 @@ public class Main {
         // Segundo argumento opcional: --tree muestra el árbol sintáctico
         // (texto en consola + ventana gráfica de ANTLR) cuando el análisis
         // sintáctico termina sin errores.
-        boolean mostrarArbol = args.length > 1 && args[1].equals("--tree");
+        boolean mostrarArbol = Arrays.asList(args).contains("--tree");
+        // --java: si no hay errores, traduce el programa a un archivo .java en generado/
+        boolean generarJava = Arrays.asList(args).contains("--java");
 
         String source = new String(Files.readAllBytes(Paths.get(args[0])), StandardCharsets.UTF_8);
         CharStream stream = CharStreams.fromString(source);
@@ -74,6 +77,7 @@ public class Main {
 
         List<Token> validTokens = new ArrayList<>();
         List<String> errors = new ArrayList<>();
+        ReporteErrores reporte = new ReporteErrores();
 
         Token tok;
         while ((tok = lexer.nextToken()).getType() != Token.EOF) {
@@ -116,7 +120,9 @@ public class Main {
         if (!errors.isEmpty()) {
             System.out.println();
             System.out.println("Lista de errores:");
-            errors.forEach(System.out::println);
+            reporte.reportarTodos("LEXER", errors);
+            reporte.imprimir("LEXER");
+            reporte.imprimirResumen();
         }
 
         // Sección de Análisis Sintáctico
@@ -149,6 +155,35 @@ public class Main {
             if (syntaxErrors.isEmpty()) {
                 System.out.println("Análisis sintáctico completado sin errores.");
 
+                // Sección de Análisis Semántico
+                HestiaSemanticVisitor semantico = new HestiaSemanticVisitor();
+                semantico.visit(tree);
+                System.out.println();
+                if (semantico.getErrores().isEmpty()) {
+                    System.out.println("Análisis semántico completado sin errores.");
+                } else {
+                    System.out.println("Lista de errores semánticos:");
+                    reporte.reportarTodos("SEMANTIC", semantico.getErrores());
+                    reporte.imprimir("SEMANTIC");
+                    reporte.imprimirResumen();
+                }
+
+                // Sección de Traducción a Java (solo si el semántico no encontró errores)
+                if (generarJava && semantico.getErrores().isEmpty()) {
+                    String clase = HestiaJavaGenerator.nombreDeClase(Paths.get(args[0]).getFileName().toString());
+                    String java = new HestiaJavaGenerator(semantico.getTipos(), clase).generar(tree);
+                    Path carpeta = Paths.get("generado");
+                    Files.createDirectories(carpeta);
+                    Path destino = carpeta.resolve(clase + ".java");
+                    Files.write(destino, java.getBytes(StandardCharsets.UTF_8));
+                    System.out.println();
+                    System.out.println("Traducción completada: " + destino);
+                    System.out.println("Ejecútalo con: java " + destino + " [modo]");
+                } else if (generarJava) {
+                    System.out.println();
+                    System.out.println("No se generó código Java: corrige primero los errores semánticos.");
+                }
+
                 if (mostrarArbol) {
                     // Representación en texto (formato LISP: cada paréntesis
                     // es un nodo). Útil para copiar/pegar en documentación.
@@ -161,7 +196,9 @@ public class Main {
                 }
             } else {
                 System.out.println("Lista de errores sintácticos:");
-                syntaxErrors.forEach(System.out::println);
+                reporte.reportarTodos("PARSER", syntaxErrors);
+                reporte.imprimir("PARSER");
+                reporte.imprimirResumen();
             }
         }
     }

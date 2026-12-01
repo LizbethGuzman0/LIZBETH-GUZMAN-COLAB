@@ -1,0 +1,41 @@
+// ahorro_energia.hestia
+// Funciones con parámetros y retorno, variables globales y locales,
+// ciclos 'mientras', condicionales anidados y operadores aritméticos.
+
+dispositivo medidor   tipo: energia ubicacion: "Cochera"
+dispositivo ventilador tipo: clima  ubicacion: "Sala"
+
+var tarifa = 2.5;
+var limite_kwh = 300;
+
+funcion costo(consumo) {
+    si consumo > limite_kwh entonces
+        retornar limite_kwh * tarifa + (consumo - limite_kwh) * tarifa * 1.5;
+    fin
+    retornar consumo * tarifa;
+}
+
+funcion nivel_ventilador(grados) {
+    var nivel = 1;
+    mientras nivel < 3 && grados > 24 + nivel * 3 {
+        nivel = nivel + 1;
+    }
+    retornar nivel;
+}
+
+regla ahorro_en_calor {
+    cuando temperatura > 27.5
+    var total = costo(350);
+    si total > 1000 entonces
+        medidor.pausar()
+    sino
+        ventilador.ajustar_velocidad(nivel_ventilador(30))
+    fin
+}
+
+modo auditoria {
+    var gasto = costo(120);
+    si gasto > 0 entonces
+        medidor.encender()
+    fin
+}
