@@ -1,0 +1,22 @@
+// expresiones_costo_energia.hestia
+// Ejercita: precedencia real (* antes que +, sin la cual el costo
+// saldría mal calculado), paréntesis explícitos, negación aritmética
+// unaria (-5), negación lógica unaria (!estado), y una llamada a
+// función dentro de una condición compuesta con &&.
+
+dispositivo cargador_ev tipo: energia ubicacion: "Garage"
+
+var tarifa_actual = 2.5;
+var cargo_fijo = 10.0;
+
+funcion costo_estimado(kwh) {
+    retornar kwh * tarifa_actual + cargo_fijo;
+}
+
+regla pausar_carga_cara {
+    cuando costo_estimado(20) > 60 && !estado
+    var ajuste = -5;
+    si (temperatura - 2) < 18 entonces
+        cargador_ev.pausar()
+    fin
+}

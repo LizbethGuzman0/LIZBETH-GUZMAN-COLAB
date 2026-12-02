@@ -1,0 +1,16 @@
+// error_sintactico_palabra_clave_mal_ubicada.hestia
+// Errores deliberados con palabras reservadas fuera de lugar:
+//   - 'sino' sin un 'si' que lo abra
+//   - 'regla' declarada dentro de un modo (solo se permite en el nivel superior)
+
+dispositivo luz_sala tipo: luz ubicacion: "Sala"
+
+modo cine {
+    sino
+        luz_sala.apagar()
+    fin
+    regla interna {
+        cuando hora > 20:00
+        luz_sala.encender()
+    }
+}

@@ -1,0 +1,14 @@
+var n = 5;
+var s = "hola";
+modo prueba {
+    var ok = s + " mundo";
+    var f = n + 2.5;
+    var e1 = s - 1;
+    var e2 = !n;
+    var e3 = -s;
+    var e4 = n < s;
+    var e5 = n && verdadero;
+    n = "texto";
+    n = 3.5;
+    f = 7;
+}

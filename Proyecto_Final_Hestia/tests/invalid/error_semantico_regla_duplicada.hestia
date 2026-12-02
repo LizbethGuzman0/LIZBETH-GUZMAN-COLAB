@@ -1,0 +1,15 @@
+dispositivo luz tipo: luz
+regla vigilar {
+    cuando hora > 20:00
+    luz.encender()
+}
+regla vigilar {
+    cuando hora > 21:00
+    luz.apagar()
+}
+modo noche {
+    luz.apagar()
+}
+modo noche {
+    luz.encender()
+}

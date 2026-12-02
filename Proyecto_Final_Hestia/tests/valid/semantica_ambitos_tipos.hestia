@@ -1,0 +1,27 @@
+dispositivo luz tipo: foco ubicacion: "Sala"
+var limite = 10;
+var nombre = "casa";
+var saludo = nombre + " hestia";
+var t = 2.5;
+var zonas = ["a", "b"];
+funcion duplicar(x) {
+    var limite = "local";
+    retornar x * 2;
+}
+modo noche {
+    var limite = 5;
+    t = 3;
+    luz.apagar()
+    para z en zonas {
+        luz.encender()
+    }
+}
+regla r {
+    cuando temperatura > 20.5
+    si estado == verdadero entonces
+        var a = 1;
+    sino
+        var a = 2;
+    fin
+    luz.encender()
+}

@@ -1,0 +1,37 @@
+// combinado.hestia
+// Programa con errores léxicos de ambos tipos:
+//   - Identificadores inválidos que comienzan con dígito
+//   - Símbolos desconocidos como $, #, @, ?
+
+var x = 10;
+
+// ERROR: símbolo desconocido $
+var $precio = 20;
+
+// ERROR: identificador inválido
+var 123abc = 5;
+
+// ERROR: símbolo desconocido #
+var resultado = x # 2;
+
+// Línea válida en medio de errores: el lexer no se detiene
+var nombre = "valido";
+
+// ERROR: símbolo desconocido @
+var @malo = 99;
+
+// ERROR: identificador inválido
+var 2doDispositivo = "err";
+
+// ERROR: símbolo desconocido ?
+si x ? 0 entonces
+    luz_sala.encender()
+fin
+
+// La regla final completa se tokeniza correctamente a pesar de los errores anteriores
+regla prueba_final {
+    cuando hora >= 12:00
+    si temperatura > 25 entonces
+        termostato.ajustar(20)
+    fin
+}

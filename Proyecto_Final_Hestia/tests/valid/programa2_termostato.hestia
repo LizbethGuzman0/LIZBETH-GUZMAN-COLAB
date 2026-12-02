@@ -1,0 +1,44 @@
+// programa2_termostato.hestia
+// Caso de uso: gestión inteligente del termostato a lo largo del día.
+// Ejercita: TIME múltiples, operadores lógicos, NUMBER_FLOAT, expresiones aritméticas.
+
+// Declaración del termostato y sensores asociados
+dispositivo termostato      tipo: clima   ubicacion: "Pasillo central"
+dispositivo sensor_humedad  tipo: sensor  ubicacion: "Pasillo central"
+
+// Configuración inicial
+var temp_confort  = 22.0;
+var temp_dormir   = 18.5;
+var temp_economia = 16.0;
+
+// Franjas horarias
+var hora_mañana = 07:00;
+var hora_noche  = 23:00;
+
+/* Regla principal:
+   ajusta el termostato según la hora y la humedad ambiente */
+regla ajuste_termostato {
+    cuando hora >= hora_mañana && hora <= 12:00
+    si temperatura < temp_confort entonces
+        termostato.ajustar(temp_confort)
+    fin
+}
+
+regla modo_dormir {
+    cuando hora >= hora_noche || hora <= 06:30
+    termostato.ajustar(temp_dormir)
+}
+
+regla ahorro_energia {
+    cuando hora >= 12:00 && hora <= 18:00
+    si temperatura > temp_confort entonces
+        var delta = (temperatura - temp_confort) * 0.5;
+        termostato.ajustar(temp_confort - delta)
+    sino
+        termostato.ajustar(temp_economia)
+    fin
+}
+
+modo vacaciones {
+    termostato.ajustar(temp_economia)
+}

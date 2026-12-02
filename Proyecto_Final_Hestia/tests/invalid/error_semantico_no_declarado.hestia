@@ -1,0 +1,7 @@
+dispositivo luz tipo: foco ubicacion: "Sala"
+var a = 5;
+modo prueba {
+    var b = a + fantasma;
+    x = 10;
+    luz2.encender()
+}

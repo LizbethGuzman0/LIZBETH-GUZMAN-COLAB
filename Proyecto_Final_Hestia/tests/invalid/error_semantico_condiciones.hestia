@@ -1,0 +1,13 @@
+var n = 5;
+modo prueba {
+    si n entonces
+        n = 1;
+    fin
+    mientras "x" {
+        n = 2;
+    }
+}
+regla r {
+    cuando n
+    n = 3;
+}

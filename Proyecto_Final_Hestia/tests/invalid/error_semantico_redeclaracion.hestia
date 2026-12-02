@@ -1,0 +1,13 @@
+dispositivo luz tipo: foco
+dispositivo luz tipo: foco
+var a = 1;
+var a = 2;
+funcion f(x, x) {
+    retornar x;
+}
+funcion f() {
+    retornar 1;
+}
+modo noche {
+    var a = "oculta a la global, no es error";
+}
